@@ -2,7 +2,15 @@ export default function Bookmarks(){
     return(
         <section>
             <h2>Bookmarks</h2>
-            <p>This the Bookmarks page</p>
+            <table class="center">
+                <tr>
+                    <th>Bookmark ID</th>
+                    <th>Specific Pet ID</th>
+                    <th>Customer ID</th>
+                    <th>Bookmarked Since</th>
+                    <th>In Use</th>
+                </tr>
+            </table>
         </section>
     )
 }

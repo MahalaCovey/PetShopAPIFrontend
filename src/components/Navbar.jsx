@@ -7,7 +7,7 @@ export default function NavBar({ currentPage, onNavigate }) {
                 <a className={currentPage === "generalPets" ? "active" : ""} onClick={() => onNavigate("generalPets")}>General Pets</a>
                 <a className={currentPage === "specficPets" ? "active" : ""} onClick={() => onNavigate("specificPets")}>Specific Pets</a>
                 <a className={currentPage === "customers" ? "active" : ""} onClick={() => onNavigate("customers")}>General Pets</a>
-                <a className={currentPage === "bookmarks" ? "active" : ""} onClick={() => onNavigate("bookmarks")}>General Pets</a>
+                <a className={currentPage === "bookmarks" ? "active" : ""} onClick={() => onNavigate("bookmarks")}>Bookmarks</a>
                 <a className={currentPage === "about" ? "active" : ""} onClick={() => onNavigate("about")}>About</a>
                 <a className={currentPage === "logout" ? "active" : ""} onClick={() => onNavigate("logout")}>Log Out</a>
             </div>

@@ -2,7 +2,16 @@ export default function SpecificPets(){
     return(
         <section>
             <h2>Specific Pets</h2>
-            <p>This the Specific Pets page</p>
+            <table class="center">
+                <tr>
+                    <th>Specific Pet ID</th>
+                    <th>General Pet ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Sex</th>
+                    <th>In Use</th>
+                </tr>
+            </table>
         </section>
     )
 }
