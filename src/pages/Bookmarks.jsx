@@ -31,7 +31,7 @@ export default function Bookmarks() {
             <h2>Bookmarks</h2>
             {loading && <p>Loading bookmarks...</p>}
             {error && <p>Error: {error}</p>}
-            {!loading && !error && bookmarks.length === 0 && <p>No bookmarks found</p>}
+            {!loading && !error && bookmarks.length === 0 && <p>No bookmarks found.</p>}
             <div className="table-container">
                 <table className="center">
                     <thead>

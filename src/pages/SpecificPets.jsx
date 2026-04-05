@@ -31,7 +31,7 @@ export default function SpecificPets(){
             <h2>Specific Pets</h2>
             {loading && <p>Loading specific pets...</p>}
             {error && <p>Error: {error}</p>}
-            {!loading && !error && specificPets.length === 0 && <p>No specific pets found</p>}
+            {!loading && !error && specificPets.length === 0 && <p>No specific pets found.</p>}
             <div className="table-cotainer">
                 <table className="center">
                     <thead>

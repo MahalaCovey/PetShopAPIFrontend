@@ -31,7 +31,7 @@ export default function GeneralPets(){
             <h2>General Pets</h2>
             {loading && <p>Loading general pets...</p>}
             {error && <p>Error: {error}</p>}
-            {!loading && !error && generalPets.length === 0 && <p>No general pets found</p>}
+            {!loading && !error && generalPets.length === 0 && <p>No general pets found.</p>}
             <div className="table-container">
                 <table className="center">
                     <thead>
