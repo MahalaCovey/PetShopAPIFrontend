@@ -53,7 +53,7 @@ export default function Customers(){
                                 <td>{customer.email}</td>
                                 <td>{customer.customer_role}</td>
                                 <td>{customer.member_since}</td>
-                                <td>{customer.in_use}</td>
+                                <td>{customer.in_use ? "Yes" : "No"} </td>
                             </tr>
                         ))}
                     </tbody>
