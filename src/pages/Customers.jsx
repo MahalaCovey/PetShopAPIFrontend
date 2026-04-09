@@ -7,24 +7,25 @@ export default function Customers(){
     const [error, setError] = useState("");
 
     useEffect(() => {
-        async function fetchCustomers() {
-            try {
-                setLoading(true);
-                setError("");
-                const response = await fetch(API_URL);
-                if (!response.ok) {
-                    throw new Error("Failed to fetch customers");
-                }
-                const data = await response.json();
-                setCustomers(data.customers);
-            } catch (error) {
-                setError(error.message || "Something went wrong");
-            } finally {
-                setLoading(false);
-            }
-        }
         fetchCustomers();
     }, []);
+
+    async function fetchCustomers() {
+        try {
+            setLoading(true);
+            setError("");
+            const response = await fetch(API_URL);
+            if (!response.ok) {
+                throw new Error("Failed to fetch customers");
+            }
+            const data = await response.json();
+            setCustomers(data.customers);
+        } catch (error) {
+            setError(error.message || "Something went wrong");
+        } finally {
+            setLoading(false);
+        }
+    }
 
     return(
         <section>

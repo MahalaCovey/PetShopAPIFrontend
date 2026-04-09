@@ -7,24 +7,25 @@ export default function Bookmarks() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        async function fetchBookmarks() {
-            try {
-                setLoading(true);
-                setError("");
-                const response = await fetch(API_URL);
-                if (!response.ok) {
-                    throw new Error("Failed to fetch bookmarks");
-                }
-                const data = await response.json();
-                setBookmarks(data.bookmarks);
-            } catch (error) {
-                setError(error.message || "Something went wrong");
-            } finally {
-                setLoading(false);
-            }
-        }
         fetchBookmarks();
     }, []);
+
+        async function fetchBookmarks() {
+        try {
+            setLoading(true);
+            setError("");
+            const response = await fetch(API_URL);
+            if (!response.ok) {
+                throw new Error("Failed to fetch bookmarks");
+            }
+            const data = await response.json();
+            setBookmarks(data.bookmarks);
+        } catch (error) {
+            setError(error.message || "Something went wrong");
+        } finally {
+            setLoading(false);
+        }
+    }
 
     return (
         <section>

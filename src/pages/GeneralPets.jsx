@@ -7,24 +7,30 @@ export default function GeneralPets(){
     const [error, setError] = useState("");
 
     useEffect(() => {
-        async function fetchGeneralPets() {
-            try {
-                setLoading(true);
-                setError("");
-                const response = await fetch(API_URL);
-                if (!response.ok) {
-                    throw new Error("Failed to fetch general pets");
-                }
-                const data = await response.json();
-                setGeneralPets(data.generalPets);
-            } catch (error) {
-                setError(error.message || "Something went wrong");
-            } finally {
-                setLoading(false);
-            }
-        }
         fetchGeneralPets();
     }, []);
+
+    async function fetchGeneralPets() {
+
+        try {
+            setLoading(true);
+            setError("");
+            const response = await fetch(API_URL);
+            if (!response.ok) {
+                throw new Error("Failed to fetch general pets");
+            }
+            const data = await response.json();
+            setGeneralPets(data.generalPets);
+        } catch (error) {
+            setError(error.message || "Something went wrong");
+        } finally {
+            setLoading(false);
+        }
+    }
+    
+    async function handleSubmit(event) {
+
+    }
 
     return(
         <section>
