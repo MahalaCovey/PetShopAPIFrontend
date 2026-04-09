@@ -75,3 +75,25 @@ tr:hover {
     background-color: yellow;
 }
 
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+form button {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+    font-size: 1rem;
+}
+
+form input{
+    flex: 1;
+    padding: 10px;
+    font-size: 1rem;
+}
+

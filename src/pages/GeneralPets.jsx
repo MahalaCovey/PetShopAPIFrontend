@@ -66,7 +66,7 @@ export default function GeneralPets(){
     return(
         <section>
             <h2>General Pets</h2>
-            <form onSubmit={handleSubmit} className="general-pets-form">
+            <form onSubmit={handleSubmit}>
                 <input
                     type="text"
                     placeholder="Please enter the species."
