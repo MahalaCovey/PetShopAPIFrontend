@@ -1,10 +1,14 @@
 import { forwardRef, useEffect, useState } from "react";
-const API_URL = "http://localhost:3000/api/admin/general_pets";
+const API_URL = "http://localhost:3000/api/general_pets"
+// const API_URL2 = "http://localhost:3000/api/admin/general_pets";
 
 export default function GeneralPets(){
     const [generalPets, setGeneralPets] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [species, setSpecies] = useState("");
+    const [price, setPrice] = useState("");
 
     useEffect(() => {
         fetchGeneralPets();
@@ -17,12 +21,12 @@ export default function GeneralPets(){
             setError("");
             const response = await fetch(API_URL);
             if (!response.ok) {
-                throw new Error("Failed to fetch general pets");
+                throw new Error("Failed to fetch general pets.");
             }
             const data = await response.json();
             setGeneralPets(data.generalPets);
         } catch (error) {
-            setError(error.message || "Something went wrong");
+            setError(error.message || "Something went wrong.");
         } finally {
             setLoading(false);
         }
@@ -43,10 +47,10 @@ export default function GeneralPets(){
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ species: trimmedSpecies, price: price }),
+            body: JSON.stringify({ species: trimmedSpecies, price: parseFloat(price) }),
         });
         if (!response.ok) {
-            throw new Error("Failed to create general pet");
+            throw new Error("Failed to create general pet.");
         }
         const newGeneralPet = await response.json();
         setGeneralPets((prevGeneralPets) => [...prevGeneralPets, newGeneralPet]);
@@ -54,7 +58,7 @@ export default function GeneralPets(){
         setPrice("");
         await fetchGeneralPets(); 
         } catch (err) {
-            setError(err.Message || "Something went wrong");
+            setError(err.message || "Something went wrong.");
         } finally {
             setIsSubmitting(false);
         }
@@ -62,6 +66,23 @@ export default function GeneralPets(){
     return(
         <section>
             <h2>General Pets</h2>
+            <form onSubmit={handleSubmit} className="general-pets-form">
+                <input
+                    type="text"
+                    placeholder="Please enter the species."
+                    value={species}
+                    onChange={(event) => setSpecies(event.target.value)}
+                />
+                <input
+                    type="number" step="any"
+                    placeholder="Please enter the price."
+                    value={price}
+                    onChange={(event) => setPrice(event.target.value)}
+                />
+                <button type="submit" disabled={isSubmitting}>
+                    {isSubmitting ? "Adding..." : "Add"}
+                </button>
+            </form>
             <div className="table-container">
                 <table className="center">
                     <thead>
