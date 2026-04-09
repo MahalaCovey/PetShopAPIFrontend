@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { forwardRef, useEffect, useState } from "react";
 const API_URL = "http://localhost:3000/api/admin/general_pets";
 
 export default function GeneralPets(){
@@ -29,15 +29,39 @@ export default function GeneralPets(){
     }
     
     async function handleSubmit(event) {
+        event.preventDefault();
+        const trimmedSpecies = species.trim();
+        if (!trimmedSpecies) {
+            return;
+        }
+        try {
+            setIsSubmitting(true);
+            setError("");
 
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ species: trimmedSpecies, price: price }),
+        });
+        if (!response.ok) {
+            throw new Error("Failed to create general pet");
+        }
+        const newGeneralPet = await response.json();
+        setGeneralPets((prevGeneralPets) => [...prevGeneralPets, newGeneralPet]);
+        setSpecies("");
+        setPrice("");
+        await fetchGeneralPets(); 
+        } catch (err) {
+            setError(err.Message || "Something went wrong");
+        } finally {
+            setIsSubmitting(false);
+        }
     }
-
     return(
         <section>
             <h2>General Pets</h2>
-            {loading && <p>Loading general pets...</p>}
-            {error && <p>Error: {error}</p>}
-            {!loading && !error && generalPets.length === 0 && <p>No general pets found.</p>}
             <div className="table-container">
                 <table className="center">
                     <thead>
@@ -60,7 +84,9 @@ export default function GeneralPets(){
                     </tbody>
                 </table>
             </div> 
+            {loading && <p>Loading general pets...</p>}
+            {error && <p>Error: {error}</p>}
+            {!loading && !error && generalPets.length === 0 && <p>No general pets found.</p>}
         </section>
-        
     )
 }

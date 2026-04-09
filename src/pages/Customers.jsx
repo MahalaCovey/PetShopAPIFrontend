@@ -30,8 +30,6 @@ export default function Customers(){
     return(
         <section>
             <h2>Customers</h2>
-            {loading && <p>Loading customers...</p>}
-            {error && !error && customers.length === 0 && <p>No customers found.</p>}
             <div className="table-container">
                 <table class="center">
                     <thead>
@@ -60,6 +58,9 @@ export default function Customers(){
                     </tbody>
                 </table>
             </div>
+            {loading && <p>Loading customers...</p>}
+            {error && <p>Error: {error}</p>}
+            {error && !error && customers.length === 0 && <p>No customers found.</p>}
         </section>
     )
 }
