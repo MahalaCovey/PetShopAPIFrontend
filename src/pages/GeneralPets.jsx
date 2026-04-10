@@ -15,7 +15,6 @@ export default function GeneralPets(){
     }, []);
 
     async function fetchGeneralPets() {
-
         try {
             setLoading(true);
             setError("");
@@ -32,7 +31,7 @@ export default function GeneralPets(){
         }
     }
     
-    async function handleSubmit(event) {
+    async function handleGeneralPetSubmit(event) {
         event.preventDefault();
         const trimmedSpecies = species.trim();
         if (!trimmedSpecies) {
@@ -41,13 +40,15 @@ export default function GeneralPets(){
         try {
             setIsSubmitting(true);
             setError("");
-
         const response = await fetch(API_URL, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ species: trimmedSpecies, price: parseFloat(price) }),
+            body: JSON.stringify({ 
+                species: trimmedSpecies, 
+                price: parseFloat(price) 
+            }),
         });
         if (!response.ok) {
             throw new Error("Failed to create general pet.");
@@ -57,16 +58,17 @@ export default function GeneralPets(){
         setSpecies("");
         setPrice("");
         await fetchGeneralPets(); 
-        } catch (err) {
-            setError(err.message || "Something went wrong.");
+        } catch (error) {
+            setError(error.message || "Something went wrong.");
         } finally {
             setIsSubmitting(false);
         }
     }
+
     return(
         <section>
             <h2>General Pets</h2>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleGeneralPetSubmit}>
                 <input
                     type="text"
                     placeholder="Please enter the species."

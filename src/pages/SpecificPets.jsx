@@ -1,10 +1,16 @@
 import { useEffect, useState } from "react";
-const API_URL = "http://localhost:3000/api/admin/specific_pets";
+const API_URL = "http://localhost:3000/api/specific_pets";
+// const API_URL2 = "http://localhost:3000/api/admin/specific_pets";
 
 export default function SpecificPets(){
     const [specificPets, setSpecificPets] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [general_pet_id, setGeneralPetId] = useState("");
+    const [name, setName] = useState("");
+    const [sex, setSex] = useState("");
+    const [description, setDescription] = useState("");
 
     useEffect(() => {
         fetchSpecificPets();
@@ -16,20 +22,91 @@ export default function SpecificPets(){
             setError("");
             const response = await fetch(API_URL);
             if (!response.ok) {
-                throw new Error("Failed to fetch specific pets");
+                throw new Error("Failed to fetch specific pets.");
             }
             const data = await response.json();
             setSpecificPets(data.specificPets);
         } catch (error) {
-            setError(error.message || "Something went wrong");
+            setError(error.message || "Something went wrong.");
         } finally {
             setLoading(false);
+        }
+    }
+
+    async function handleSpecificPetSubmit(event){
+        event.preventDefault();
+        const trimmedName = name.trim();
+        const trimmedSex = sex.trim();
+        const trimmedDescription = description.trim();
+        if (!trimmedName || !trimmedSex || !trimmedDescription) {
+            return;
+        }
+        try {
+            setIsSubmitting(true);
+            setError("");
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    general_pet_id: parseInt(general_pet_id),
+                    name: trimmedName,
+                    sex: trimmedSex,
+                    description: trimmedDescription
+                }),
+            });
+            if (!response.ok) {
+                throw new Error("Failed to create specific pet.");
+            }
+            const newSpecificPet = await response.json();
+            setSpecificPets((prevSpecificPets) => [...prevSpecificPets, newSpecificPet]);
+            setGeneralPetId("");
+            setName("");
+            setSex("");
+            setDescription("");
+            await fetchSpecificPets();
+        } catch (error) {
+            setError(error.message || "Something went wrong.")
+        } finally {
+            setIsSubmitting(false);
         }
     }
 
     return(
         <section>
             <h2>Specific Pets</h2>
+            <form onSubmit={handleSpecificPetSubmit}>
+                <input
+                    type="number"
+                    placeholder="Please enter the general pet ID."
+                    value={general_pet_id}
+                    onChange={(event) => setGeneralPetId(event.target.value)}
+                />
+                <input
+                    type="text"
+                    placeholder="Pleae enter the name."
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                />
+                <input
+                    type="text"
+                    placeholder="Please enter the sex."
+                    value={sex}
+                    onChange={(event) => setSex(event.target.value)}
+                />
+                <input
+                    type="text"
+                    placeholder="Please enter the description"
+                    value={description}
+                    onChange={(event) => setDescription(event.target.value)}
+                />
+                <button type="submit" disabled={isSubmitting}>
+                    {isSubmitting ? "Adding..." : "Add"}
+                </button>
+            </form>
+
+
             <div className="table-cotainer">
                 <table className="center">
                     <thead>
