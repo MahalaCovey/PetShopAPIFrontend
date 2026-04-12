@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 const API_URL = "http://localhost:3000/api/auth/login";
 
 export default function Login({ onNavigate, onLogin }) {
@@ -73,6 +72,7 @@ export default function Login({ onNavigate, onLogin }) {
                 {message && <p>{message}</p>}
                 {error && <p>Error: {error}</p>}
             </form>
+            <p>Don't have an account? <a onClick={() => onNavigate("register")} className="register-login-link">Register</a>.</p>
         </section>
     )
 

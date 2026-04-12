@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 const API_URL = "http://localhost:3000/api/admin/customers";
 
-export default function Customers(){
+export default function Customers({ token, customer }){
     const [customers, setCustomers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -14,7 +14,13 @@ export default function Customers(){
         try {
             setLoading(true);
             setError("");
-            const response = await fetch(API_URL);
+            const response = await fetch(API_URL, {
+                // Used Claude to implement token. Before token was not passed in 
+                // Customers function or implemented via headers.
+                headers: {
+                    "Authorization": `Bearer ${token}` 
+                }
+            });
             if (!response.ok) {
                 throw new Error("Failed to fetch customers");
             }

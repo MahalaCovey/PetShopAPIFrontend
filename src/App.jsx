@@ -7,6 +7,7 @@ import Customers from "./pages/Customers";
 import Bookmarks from "./pages/Bookmarks";
 import About from "./pages/About";
 import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 export default function App(){
   const [currentPage, setCurrentPage] = useState("home");
@@ -59,6 +60,8 @@ export default function App(){
     if (currentPage === "about") return <About />;
     if (currentPage === "login")
       return <Login onNavigate={setCurrentPage} onLogin={handleLogin} />;
+    if (currentPage == "register")
+      return <Register onNavigate={setCurrentPage} />
     return <Home custoemr={customer} isLoggedIn={isLoggedIn}/>;
   }
 

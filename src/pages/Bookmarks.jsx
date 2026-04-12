@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-const API_URL = "http://localhost:3000/api/admin/bookmarks";
+const API_URL = "http://localhost:3000/api/bookmarks";
 
 export default function Bookmarks() {
     const [bookmarks, setBookmarks] = useState([]);
