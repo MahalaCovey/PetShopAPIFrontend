@@ -17,6 +17,8 @@ export default function App(){
 
   function handleLogin(loginData) {
     console.log("From handleLogin: ", loginData.token);
+    console.log("loginData: ", loginData);
+    console.log(".customer: ", loginData.customer)
     setToken(loginData.token);
     setCustomer(loginData.customer);
     setIsLoggedIn(true);
@@ -73,6 +75,7 @@ export default function App(){
       isLoggedIn={isLoggedIn}
       customer={customer}
       onLogout={handleLogout}
+      customerRole={customer?.role} 
       />
       <main className="content">{renderPage()}</main>
     </div>
