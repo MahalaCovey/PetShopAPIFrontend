@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 const API_URL = "http://localhost:3000/api/specific_pets";
 // const API_URL2 = "http://localhost:3000/api/admin/specific_pets";
 
-export default function SpecificPets(){
+export default function SpecificPets({ token, customer }){
     const [specificPets, setSpecificPets] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -47,6 +47,7 @@ export default function SpecificPets(){
             const response = await fetch(API_URL, {
                 method: "POST",
                 headers: {
+                    "Authorization": `Bearer ${token}`, 
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
@@ -76,35 +77,37 @@ export default function SpecificPets(){
     return(
         <section>
             <h2>Specific Pets</h2>
-            <form onSubmit={handleSpecificPetSubmit}>
-                <input
-                    type="number"
-                    placeholder="Please enter the general pet ID."
-                    value={general_pet_id}
-                    onChange={(event) => setGeneralPetId(event.target.value)}
-                />
-                <input
-                    type="text"
-                    placeholder="Pleae enter the name."
-                    value={name}
-                    onChange={(event) => setName(event.target.value)}
-                />
-                <input
-                    type="text"
-                    placeholder="Please enter the sex."
-                    value={sex}
-                    onChange={(event) => setSex(event.target.value)}
-                />
-                <input
-                    type="text"
-                    placeholder="Please enter the description"
-                    value={description}
-                    onChange={(event) => setDescription(event.target.value)}
-                />
-                <button type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? "Adding..." : "Add"}
-                </button>
-            </form>
+            {customer?.role === "admin" && (
+                <form onSubmit={handleSpecificPetSubmit}>
+                    <input
+                        type="number"
+                        placeholder="Please enter the general pet ID."
+                        value={general_pet_id}
+                        onChange={(event) => setGeneralPetId(event.target.value)}
+                    />
+                    <input
+                        type="text"
+                        placeholder="Pleae enter the name."
+                        value={name}
+                        onChange={(event) => setName(event.target.value)}
+                    />
+                    <input
+                        type="text"
+                        placeholder="Please enter the sex."
+                        value={sex}
+                        onChange={(event) => setSex(event.target.value)}
+                    />
+                    <input
+                        type="text"
+                        placeholder="Please enter the description"
+                        value={description}
+                        onChange={(event) => setDescription(event.target.value)}
+                    />
+                    <button type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? "Adding..." : "Add"}
+                    </button>
+                </form>
+            )}
 
 
             <div className="table-cotainer">

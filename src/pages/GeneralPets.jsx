@@ -2,7 +2,7 @@ import { forwardRef, useEffect, useState } from "react";
 const API_URL = "http://localhost:3000/api/general_pets"
 // const API_URL2 = "http://localhost:3000/api/admin/general_pets";
 
-export default function GeneralPets(){
+export default function GeneralPets({ token, customer }){
     const [generalPets, setGeneralPets] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -43,6 +43,7 @@ export default function GeneralPets(){
         const response = await fetch(API_URL, {
             method: "POST",
             headers: {
+                "Authorization": `Bearer ${token}`, 
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({ 
@@ -64,27 +65,33 @@ export default function GeneralPets(){
             setIsSubmitting(false);
         }
     }
+    
+    // Used Claude to help debug hiding forms from non-admins. Initially used 
+    // incorrect variable for identifying role.
 
     return(
         <section>
             <h2>General Pets</h2>
-            <form onSubmit={handleGeneralPetSubmit}>
-                <input
-                    type="text"
-                    placeholder="Please enter the species."
-                    value={species}
-                    onChange={(event) => setSpecies(event.target.value)}
-                />
-                <input
-                    type="number" step="any"
-                    placeholder="Please enter the price."
-                    value={price}
-                    onChange={(event) => setPrice(event.target.value)}
-                />
-                <button type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? "Adding..." : "Add"}
-                </button>
-            </form>
+            {customer?.role === "admin" && (
+                <form onSubmit={handleGeneralPetSubmit}>
+                    <input  
+                        type="text"
+                        placeholder="Please enter the species."
+                        value={species}
+                        onChange={(event) => setSpecies(event.target.value)}
+                    />
+                    <input
+                        type="number" step="any"
+                        placeholder="Please enter the price."
+                        value={price}
+                        onChange={(event) => setPrice(event.target.value)}
+                    />
+                    <button type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? "Adding..." : "Add"}
+                    </button>
+                </form>
+            )}
+            
             <div className="table-container">
                 <table className="center">
                     <thead>

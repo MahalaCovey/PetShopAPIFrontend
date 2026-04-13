@@ -18,7 +18,8 @@ export default function Customers({ token, customer }){
                 // Used Claude to implement token. Before token was not passed in 
                 // Customers function or implemented via headers.
                 headers: {
-                    "Authorization": `Bearer ${token}` 
+                    "Authorization": `Bearer ${token}`, 
+                    "Content-Type": "application/json"
                 }
             });
             if (!response.ok) {
