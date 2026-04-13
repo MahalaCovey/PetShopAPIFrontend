@@ -37,7 +37,7 @@ export default function Customers({ token, customer }){
         <section>
             <h2>Customers</h2>
             <div className="table-container">
-                <table class="center">
+                <table className="center">
                     <thead>
                         <tr>
                             <th>Customer ID</th>

@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 const API_URL = "http://localhost:3000/api/bookmarks";
 
-export default function Bookmarks() {
+export default function Bookmarks({ token, customer }) {
     const [bookmarks, setBookmarks] = useState([]);
     const [loading, setLoading] = useState(true); 
     const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [specific_pet_id, setSpecificPetId] = useState("");
 
     useEffect(() => {
         fetchBookmarks();
@@ -27,9 +29,48 @@ export default function Bookmarks() {
         }
     }
 
+    async function handleBookmarkSubmit(event){
+        event.preventDefault();
+        try {
+            setIsSubmitting(true);
+            setError("");
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    specific_pet_id: parseInt(specific_pet_id),
+                    customer_id: customer.id
+                }),
+            });
+            if (!response.ok) {
+                throw new Error("Failed to create bookmark.");
+            }
+            const newBookmark = await response.json();
+            setBookmarks((prevBookmarks) => [...prevBookmarks, newBookmark.bookmark]);
+        } catch (error) {
+            setError(error.message || "Something went wrong.")
+        } finally {
+            setIsSubmitting(false);
+        }
+    }
+
     return (
         <section>
             <h2>Bookmarks</h2>
+            <form onSubmit={handleBookmarkSubmit}>
+                <input
+                    type="number"
+                    placeholder="Please enter the specific pet ID."
+                    value={specific_pet_id}
+                    onChange={(event) => setSpecificPetId(event.target.value)}
+                />
+                <button type="submit" disabled={isSubmitting}>
+                    {isSubmitting ? "Adding..." : "Add"}
+                </button>
+            </form>
             <div className="table-container">
                 <table className="center">
                     <thead>
