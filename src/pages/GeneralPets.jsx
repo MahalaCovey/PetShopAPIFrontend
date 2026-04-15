@@ -66,7 +66,28 @@ export default function GeneralPets({ token, customer }){
         }
     }
     
-    // Used Claude to help debug hiding forms from non-admins. Initially used 
+    async function handleGeneralPetDelete(id, inUse) {
+        try {
+            setError("");
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to delete general pet.");
+            }
+
+            setGeneralPets((prevGeneralPets) => prevGeneralPets.filter((generalPet) => generalPet.general_pet_id !== id));
+            await fetchGeneralPets();
+        } catch (error) {
+            setError(error.message || "Something went wrong");
+        }
+    }
+    
+    // Used Claude to help debug hiding form from non-admins. Initially used 
     // incorrect variable for identifying role.
 
     return(
@@ -100,6 +121,7 @@ export default function GeneralPets({ token, customer }){
                             <th>Species</th>
                             <th>Price</th>
                             <th>In Use</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -109,6 +131,15 @@ export default function GeneralPets({ token, customer }){
                                 <td>{generalPet.species}</td>
                                 <td>{generalPet.price}</td>
                                 <td>{generalPet.in_use ? "Yes" : "No"}</td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        className="delete-btn"
+                                        onClick={() => handleGeneralPetDelete(generalPet.general_pet_id)}
+                                    >
+                                        Delete
+                                    </button>
+                                </td>
                             </tr>
                         ))}
                     </tbody>
