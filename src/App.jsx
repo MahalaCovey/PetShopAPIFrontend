@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import GeneralPets from "./pages/GeneralPets";
@@ -15,6 +15,22 @@ export default function App(){
   const [customer, setCustomer] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
+  useEffect(() => {
+    const savedToken = localStorage.getItem("token")
+    const savedCustomer = localStorage.getItem("customer")
+
+    if (savedToken && savedCustomer) {
+      try {
+        setToken(savedToken);
+        setCustomer(JSON.parse(savedCustomer));
+        setIsLoggedIn(true);
+      } catch (error) {
+        localStorage.removeItem("token")
+        localStorage.removeItem("customer")
+      }
+    }
+  })
+
   function handleLogin(loginData) {
     console.log("From handleLogin: ", loginData.token);
     console.log("loginData: ", loginData);
@@ -22,6 +38,8 @@ export default function App(){
     setToken(loginData.token);
     setCustomer(loginData.customer);
     setIsLoggedIn(true);
+    localStorage.setItem("token", loginData.token);
+    localStorage.setItem("customer", JSON.stringify(loginData.customer));
     setCurrentPage("home");
   }
 
@@ -29,6 +47,8 @@ export default function App(){
     setToken("");
     setCustomer(null);
     setIsLoggedIn(false);
+    localStorage.removeItem("token");
+    localStorage.removeItem("customer");
     setCurrentPage("home");
   }
 

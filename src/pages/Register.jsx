@@ -47,7 +47,7 @@ export default function Register({ onNavigate }) {
             });
 
             onNavigate("home");
-        } catch(error) {
+        } catch (error) {
             setError(error.message || "Something went wrong during registration.");
         } finally {
             setIsSubmitting(false);
