@@ -74,6 +74,27 @@ export default function SpecificPets({ token, customer }){
         }
     }
 
+    async function handleSpecificPetDelete(id) {
+        try {
+            setError("");
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to delete sepcific pet.");
+            }
+
+            setSpecificPets((prevSpecificPets) => prevSpecificPets.filter((specificPet) => specificPet.specific_pet_id !== id));
+            await fetchSpecificPets();
+        } catch (error) {
+            setError(error.message || "Something went wrong.");
+        }
+    }
+
     return(
         <section>
             <h2>Specific Pets</h2>
@@ -120,6 +141,9 @@ export default function SpecificPets({ token, customer }){
                             <th>Sex</th>
                             <th>Description</th>
                             <th>In Use</th>
+                            {customer?.role === "admin" && (
+                                <th>Actions</th>
+                            )}
                         </tr>
                     </thead>
                     <tbody>
@@ -131,6 +155,17 @@ export default function SpecificPets({ token, customer }){
                                 <td>{specificPet.sex}</td>
                                 <td>{specificPet.description}</td>
                                 <td>{specificPet.in_use ? "Yes" : "No"}</td>
+                                {customer?.role === "admin" && (
+                                    <td>
+                                        <button
+                                            type="button"
+                                            className="delete-btn"
+                                            onClick={() => handleSpecificPetDelete(specificPet.specific_pet_id)}
+                                        >
+                                            Delete
+                                        </button>
+                                    </td>
+                               )}
                             </tr>
                         ))}
                     </tbody>

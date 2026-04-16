@@ -66,7 +66,7 @@ export default function GeneralPets({ token, customer }){
         }
     }
     
-    async function handleGeneralPetDelete(id, inUse) {
+    async function handleGeneralPetDelete(id) {
         try {
             setError("");
             const response = await fetch(`${API_URL}/${id}`, {
@@ -83,7 +83,7 @@ export default function GeneralPets({ token, customer }){
             setGeneralPets((prevGeneralPets) => prevGeneralPets.filter((generalPet) => generalPet.general_pet_id !== id));
             await fetchGeneralPets();
         } catch (error) {
-            setError(error.message || "Something went wrong");
+            setError(error.message || "Something went wrong.");
         }
     }
     
@@ -121,7 +121,9 @@ export default function GeneralPets({ token, customer }){
                             <th>Species</th>
                             <th>Price</th>
                             <th>In Use</th>
-                            <th>Actions</th>
+                            {customer?.role === "admin" && (
+                                <th>Actions</th>
+                            )}
                         </tr>
                     </thead>
                     <tbody>
@@ -131,15 +133,17 @@ export default function GeneralPets({ token, customer }){
                                 <td>{generalPet.species}</td>
                                 <td>{generalPet.price}</td>
                                 <td>{generalPet.in_use ? "Yes" : "No"}</td>
-                                <td>
-                                    <button
-                                        type="button"
-                                        className="delete-btn"
-                                        onClick={() => handleGeneralPetDelete(generalPet.general_pet_id)}
-                                    >
-                                        Delete
-                                    </button>
-                                </td>
+                                {customer?.role === "admin" && (
+                                    <td>
+                                        <button
+                                            type="button"
+                                            className="delete-btn"
+                                            onClick={() => handleGeneralPetDelete(generalPet.general_pet_id)}
+                                        >
+                                            Delete
+                                        </button>
+                                    </td>
+                                )}
                             </tr>
                         ))}
                     </tbody>
