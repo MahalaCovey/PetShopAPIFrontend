@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-const API_URL = "http://localhost:3000/api/admin/customers";
+const API_URL = "http://localhost:3000/api/customers";
+// const API_URL = "http://localhost:3000/api/admin/customers";
 
 export default function Customers({ token, customer }){
     const [customers, setCustomers] = useState([]);
@@ -15,7 +16,7 @@ export default function Customers({ token, customer }){
             setLoading(true);
             setError("");
             const response = await fetch(API_URL, {
-                // Used Claude to implement token. Before token was not passed in 
+                // Used Claude to implement token. Before, token was not passed in 
                 // Customers function or implemented via headers.
                 headers: {
                     "Authorization": `Bearer ${token}`, 
@@ -34,6 +35,29 @@ export default function Customers({ token, customer }){
         }
     }
 
+    async function handleCustomerDelete(id) {
+        try {
+            setError("");
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => null);
+                throw new Error(errorData?.message || `Server error: ${response.status}`);
+                // throw new Error("Failed to delete customer.");
+            }
+
+            setCustomers((prevCustomers) => prevCustomers.filter((customer) => customer.customer_id !== id));
+            await fetchCustomers();
+        } catch (error) {
+            setError(error.message || "Something went wrong.");
+        }
+    }
+
     return(
         <section>
             <h2>Customers</h2>
@@ -48,6 +72,7 @@ export default function Customers({ token, customer }){
                             <th>Role</th>
                             <th>Member Since</th>
                             <th>In Use</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -60,6 +85,15 @@ export default function Customers({ token, customer }){
                                 <td>{customer.customer_role}</td>
                                 <td>{customer.member_since}</td>
                                 <td>{customer.in_use ? "Yes" : "No"} </td>
+                                <td>                            
+                                    <button
+                                        type="button"
+                                        className="delete-btn"
+                                        onClick={() => handleCustomerDelete(customer.customer_id)}
+                                    >
+                                        Delete
+                                    </button>
+                                </td>
                             </tr>
                         ))}
                     </tbody>
@@ -67,7 +101,7 @@ export default function Customers({ token, customer }){
             </div>
             {loading && <p>Loading customers...</p>}
             {error && <p>Error: {error}</p>}
-            {error && !error && customers.length === 0 && <p>No customers found.</p>}
+            {!loading && !error && customers.length === 0 && <p>No customers found.</p>}
         </section>
     )
 }
