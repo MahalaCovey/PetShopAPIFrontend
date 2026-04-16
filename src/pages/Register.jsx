@@ -1,7 +1,7 @@
 import { useState } from "react";
 const API_URL = "http://localhost:3000/api/auth/register";
 
-export default function Register({ onNavigate }) {
+export default function Register({ onNavigate, onLogin }) {
     const [formData, setFormData] = useState({
         firstName: "",
         lastName: "",
@@ -45,6 +45,11 @@ export default function Register({ onNavigate }) {
                 email: "",
                 password: ""
             });
+
+            onLogin({
+                token: data.token,
+                customer: data.customer
+            })
 
             onNavigate("home");
         } catch (error) {

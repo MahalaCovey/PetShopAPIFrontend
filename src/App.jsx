@@ -83,8 +83,8 @@ export default function App(){
     if (currentPage === "login")
       return <Login onNavigate={setCurrentPage} onLogin={handleLogin} />;
     if (currentPage == "register")
-      return <Register onNavigate={setCurrentPage} />
-    return <Home custoemr={customer} isLoggedIn={isLoggedIn}/>;
+      return <Register onNavigate={setCurrentPage} onLogin={handleLogin} />
+    return <Home customer={customer} isLoggedIn={isLoggedIn}/>;
   }
 
   return (
