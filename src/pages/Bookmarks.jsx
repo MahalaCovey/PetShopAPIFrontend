@@ -56,21 +56,43 @@ export default function Bookmarks({ token, customer }) {
             setIsSubmitting(false);
         }
     }
+    
+    async function handleBookmarkDelete(id) {
+        try {
+            setError("");
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to delete bookmark.");
+            }
+
+            setBookmarks((prevBookmarks) => prevBookmarks.filter((bookmark) => bookmark.bookmark_id !== id));
+            await fetchBookmarks();
+        } catch (error) {
+            setError(error.message || "Something went wrong.");
+        }
+    }
 
     return (
         <section>
             <h2>Bookmarks</h2>
             <form onSubmit={handleBookmarkSubmit}>
-                <input
-                    type="number"
-                    placeholder="Please enter the specific pet ID."
-                    value={specific_pet_id}
-                    onChange={(event) => setSpecificPetId(event.target.value)}
-                />
-                <button type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? "Adding..." : "Add"}
-                </button>
-            </form>
+                    <input
+                        type="number"
+                        placeholder="Please enter the specific pet ID."
+                        value={specific_pet_id}
+                        onChange={(event) => setSpecificPetId(event.target.value)}
+                    />
+                    <button type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? "Adding..." : "Add"}
+                    </button>
+                </form>
+
             <div className="table-container">
                 <table className="center">
                     <thead>
@@ -80,6 +102,9 @@ export default function Bookmarks({ token, customer }) {
                             <th>Customer ID</th>
                             <th>Bookmarked Since</th>
                             <th>In Use</th>
+                            <th>
+                                Actions
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
@@ -90,6 +115,15 @@ export default function Bookmarks({ token, customer }) {
                                 <td>{bookmark.customer_id}</td>
                                 <td>{bookmark.bookmarked_since}</td>
                                 <td>{bookmark.in_use ? "Yes" : "No"}</td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        className="delete-btn"
+                                        onClick={() => handleBookmarkDelete(bookmark.bookmark_id)}
+                                    >
+                                        Delete
+                                    </button>
+                                </td>
                             </tr>
                         ))}
                     </tbody>
