@@ -9,6 +9,10 @@ export default function GeneralPets({ token, customer }){
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [species, setSpecies] = useState("");
     const [price, setPrice] = useState("");
+    const [editId, setEditId] = useState(null);
+    const [editSpecies, setEditSpecies] = useState("");
+    const [editPrice, setEditPrice] = useState("");
+    const [isUpdating, setIsUpdating] = useState(false);
 
     useEffect(() => {
         fetchGeneralPets();
@@ -69,6 +73,45 @@ export default function GeneralPets({ token, customer }){
             setIsSubmitting(false);
         }
     }
+
+    async function handleGeneralPetUpdate(id, updatedSpecies, updatedPrice) {
+        const trimmedUpdatedSpecies = updatedSpecies.trim();
+        if (!trimmedUpdatedSpecies) {
+            return;
+        }
+        try {
+            setIsUpdating(true);
+            setError("");
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({ species: trimmedUpdatedSpecies, price: updatedPrice}),
+            });
+            
+            if (!response.ok) {
+                throw new Error("Failed to update general pet.");
+            }
+
+            const updatedGeneralPet = await response.json();
+            setGeneralPets((prevGeneralPets) => 
+                prevGeneralPets.map((generalPet) => {
+                    if (generalPet.general_pet_id === id) {
+                        return updatedGeneralPet;
+                    }
+                    return generalPet; // Used Claude to debug and tell me to add this line. Initially overlooked it.
+                }),
+            );
+            setEditId(null);
+            await fetchGeneralPets();
+        } catch (error) {
+            setError(error.message || "Something went wrong.")
+        } finally {
+            setIsUpdating(false);
+        }
+    } 
     
     async function handleGeneralPetDelete(id) {
         try {
@@ -93,6 +136,7 @@ export default function GeneralPets({ token, customer }){
     
     // Used Claude to help debug hiding form from non-admins. Initially used 
     // incorrect variable for identifying role.
+    // Also used Claude to connect update form to Update buttons.
 
     return(
         <section>
@@ -117,6 +161,32 @@ export default function GeneralPets({ token, customer }){
                 </form>
             )}
             
+            {customer?.role === "admin" && editId && (
+                <form onSubmit={(event) => {
+                    event.preventDefault();
+                    handleGeneralPetUpdate(editId, editSpecies, editPrice);
+                }}>
+                    <input 
+                        type="text"
+                        placeholder="Please enter the updated species."
+                        value={editSpecies}
+                        onChange={(event) => setEditSpecies(event.target.value)}
+                    />
+                    <input 
+                        type="number" step="any"
+                        placeholder="Please enter the updated price."
+                        value={editPrice}
+                        onChange={(event) => setEditPrice(event.target.value)}
+                    />
+                    <button type="submit" disabled={isUpdating}>
+                        {isUpdating ? "Updating..." : "Update"}
+                    </button>
+                    <button type="button" onClick={() => setEditId(null)}>
+                        Cancel
+                    </button>
+                </form>
+            )}
+            
             <div className="table-container">
                 <table className="center">
                     <thead>
@@ -128,6 +198,9 @@ export default function GeneralPets({ token, customer }){
                             {customer?.role === "admin" && (
                                 <th>Actions</th>
                             )}
+                            {customer?.role === "admin" && (
+                                <th></th>
+                            )}
                         </tr>
                     </thead>
                     <tbody>
@@ -137,6 +210,21 @@ export default function GeneralPets({ token, customer }){
                                 <td>{generalPet.species}</td>
                                 <td>{generalPet.price}</td>
                                 <td>{generalPet.in_use ? "Yes" : "No"}</td>
+                                {customer?.role === "admin" && (
+                                    <td>
+                                        <button
+                                            type="button"
+                                            className="action-btn"
+                                            onClick={() => {
+                                                setEditId(generalPet.general_pet_id);
+                                                setEditSpecies(generalPet.species);
+                                                setEditPrice(generalPet.price);
+                                            }}
+                                        >
+                                            Update
+                                        </button>
+                                    </td>
+                                )}
                                 {customer?.role === "admin" && (
                                     <td>
                                         <button
