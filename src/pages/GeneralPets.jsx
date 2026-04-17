@@ -18,7 +18,11 @@ export default function GeneralPets({ token, customer }){
         try {
             setLoading(true);
             setError("");
-            const response = await fetch(API_URL);
+            const response = await fetch(API_URL, {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                }
+            });
             if (!response.ok) {
                 throw new Error("Failed to fetch general pets.");
             }
@@ -137,7 +141,7 @@ export default function GeneralPets({ token, customer }){
                                     <td>
                                         <button
                                             type="button"
-                                            className="delete-btn"
+                                            className="action-btn"
                                             onClick={() => handleGeneralPetDelete(generalPet.general_pet_id)}
                                         >
                                             Delete

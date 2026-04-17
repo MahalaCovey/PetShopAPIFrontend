@@ -88,7 +88,7 @@ export default function Customers({ token, customer }){
                                 <td>                            
                                     <button
                                         type="button"
-                                        className="delete-btn"
+                                        className="action-btn"
                                         onClick={() => handleCustomerDelete(customer.customer_id)}
                                     >
                                         Delete

@@ -16,7 +16,11 @@ export default function Bookmarks({ token, customer }) {
         try {
             setLoading(true);
             setError("");
-            const response = await fetch(API_URL);
+            const response = await fetch(API_URL, {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
             if (!response.ok) {
                 throw new Error("Failed to fetch bookmarks");
             }
@@ -118,7 +122,7 @@ export default function Bookmarks({ token, customer }) {
                                 <td>
                                     <button
                                         type="button"
-                                        className="delete-btn"
+                                        className="action-btn"
                                         onClick={() => handleBookmarkDelete(bookmark.bookmark_id)}
                                     >
                                         Delete
