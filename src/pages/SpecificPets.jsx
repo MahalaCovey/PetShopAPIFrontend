@@ -11,6 +11,12 @@ export default function SpecificPets({ token, customer }){
     const [name, setName] = useState("");
     const [sex, setSex] = useState("");
     const [description, setDescription] = useState("");
+    const [editId, setEditId] = useState(null);
+    const [editGeneralPetId, setEditGeneralPetId] = useState("");
+    const [editName, setEditName] = useState("");
+    const [editSex, setEditSex] = useState("");
+    const [editDescription, setEditDescription] = useState("");
+    const [isUpdating, setIsUpdating] = useState(false);
 
     useEffect(() => {
         fetchSpecificPets();
@@ -78,6 +84,52 @@ export default function SpecificPets({ token, customer }){
         }
     }
 
+    async function handleSpecificPetUpdate(id, updatedGeneralPetId, updatedName, updatedSex, updatedDescription) {
+        const trimmedUpdatedName = updatedName.trim();
+        const trimmedUpdatedSex = updatedSex.trim();
+        const trimmedUpdatedDescription = updatedDescription.trim();
+        if (!trimmedUpdatedName || !trimmedUpdatedSex || !trimmedUpdatedDescription) {
+            return;
+        }
+        try {
+            setIsUpdating(true);
+            setError("");
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                    general_pet_id: parseInt(updatedGeneralPetId),
+                    name: trimmedUpdatedName,
+                    sex: trimmedUpdatedSex,
+                    description: trimmedUpdatedDescription
+                }),
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to update specific pet.")
+            }
+
+            const updatedSpecificPet = await response.json();
+            setSpecificPets((prevSpecificPets) =>
+                prevSpecificPets.map((specificPet) => {
+                    if (specificPet.specific_pet_id === id) {
+                        return updatedSpecificPet;
+                    }
+                    return specificPet;
+                }),
+            );
+            setEditId(null);
+            await fetchSpecificPets();
+        } catch (error) {
+            setError(error.message || "Something went wrong.")
+        } finally {
+            setIsUpdating(false);
+        }
+    }
+
     async function handleSpecificPetDelete(id) {
         try {
             setError("");
@@ -134,6 +186,44 @@ export default function SpecificPets({ token, customer }){
                 </form>
             )}
 
+            {customer?.role === "admin" && editId && (
+                <form onSubmit={(event) => {
+                    event.preventDefault();
+                    handleSpecificPetUpdate(editId, editGeneralPetId, editName, editSex, editDescription);
+                }}
+                >
+                    <input
+                        type="number"
+                        placeholder="Please enter the updated general pet ID."
+                        value={editGeneralPetId}
+                        onChange={(event) => setEditGeneralPetId(event.target.value)}
+                    />
+                    <input
+                        type="text"
+                        placeholder="Pleae enter the updated name."
+                        value={editName}
+                        onChange={(event) => setEditName(event.target.value)}
+                    />
+                    <input
+                        type="text"
+                        placeholder="Please enter the updated sex."
+                        value={editSex}
+                        onChange={(event) => setEditSex(event.target.value)}
+                    />
+                    <input
+                        type="text"
+                        placeholder="Please enter the updated description"
+                        value={editDescription}
+                        onChange={(event) => setEditDescription(event.target.value)}
+                    />
+                    <button type="submit" disabled={isUpdating}>
+                        {isUpdating ? "Updating..." : "Update"}
+                    </button>
+                    <button type="button" onClick={() => setEditId(null)}>
+                        Cancel
+                    </button>
+                </form>
+            )}
 
             <div className="table-cotainer">
                 <table className="center">
@@ -148,6 +238,9 @@ export default function SpecificPets({ token, customer }){
                             {customer?.role === "admin" && (
                                 <th>Actions</th>
                             )}
+                            {customer?.role === "admin" && (
+                                <th></th>
+                            )}
                         </tr>
                     </thead>
                     <tbody>
@@ -159,6 +252,23 @@ export default function SpecificPets({ token, customer }){
                                 <td>{specificPet.sex}</td>
                                 <td>{specificPet.description}</td>
                                 <td>{specificPet.in_use ? "Yes" : "No"}</td>
+                                {customer?.role === "admin" && (
+                                    <td>
+                                        <button
+                                            type="button"
+                                            className="action-btn"
+                                            onClick={() => {
+                                                setEditId(specificPet.specific_pet_id);
+                                                setEditGeneralPetId(specificPet.general_pet_id);
+                                                setEditName(specificPet.name);
+                                                setEditSex(specificPet.sex);
+                                                setEditDescription(specificPet.description);
+                                            }}
+                                        >
+                                            Update
+                                        </button>
+                                    </td>
+                                )}
                                 {customer?.role === "admin" && (
                                     <td>
                                         <button

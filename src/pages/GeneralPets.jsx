@@ -88,7 +88,10 @@ export default function GeneralPets({ token, customer }){
                     "Content-Type": "application/json",
                     Authorization: `Bearer ${token}`,
                 },
-                body: JSON.stringify({ species: trimmedUpdatedSpecies, price: updatedPrice}),
+                body: JSON.stringify({ 
+                    species: trimmedUpdatedSpecies, 
+                    price: parseFloat(updatedPrice)
+                }),
             });
             
             if (!response.ok) {
@@ -165,7 +168,8 @@ export default function GeneralPets({ token, customer }){
                 <form onSubmit={(event) => {
                     event.preventDefault();
                     handleGeneralPetUpdate(editId, editSpecies, editPrice);
-                }}>
+                }}
+                >
                     <input 
                         type="text"
                         placeholder="Please enter the updated species."
