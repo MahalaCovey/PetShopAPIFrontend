@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 const API_URL = "http://localhost:3000/api/specific_pets";
-// const API_URL2 = "http://localhost:3000/api/admin/specific_pets";
 
 export default function SpecificPets({ token, customer }){
     const [specificPets, setSpecificPets] = useState([]);
@@ -200,7 +199,7 @@ export default function SpecificPets({ token, customer }){
                     />
                     <input
                         type="text"
-                        placeholder="Pleae enter the updated name."
+                        placeholder="Please enter the updated name."
                         value={editName}
                         onChange={(event) => setEditName(event.target.value)}
                     />

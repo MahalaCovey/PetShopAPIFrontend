@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
 const API_URL = "http://localhost:3000/api/customers";
-// const API_URL = "http://localhost:3000/api/admin/customers";
 
 export default function Customers({ token, customer }){
     const [customers, setCustomers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [editId, setEditId] = useState(null);
+    const [editFirstName, setEditFistName] = useState("");
+    const [editLastName, setEditLastName] = useState("");
+    const [editEmail, setEditEmail] = useState("");
+    const [isUpdating, setIsUpdating] = useState(false);
 
     useEffect(() => {
         fetchCustomers();
@@ -34,6 +38,52 @@ export default function Customers({ token, customer }){
             setLoading(false);
         }
     }
+    
+    async function handleCustomerUpdate(id, updatedFirstName, updatedLastName, updatedEmail) {
+        const trimmedUpdatedFirstName = updatedFirstName.trim();
+        const trimmedUpdatedLastName = updatedLastName.trim();
+        const trimmedUpdatedEmail = updatedEmail.trim();
+        const normalizeUpdatedTrimmedEmail =  trimmedUpdatedEmail.toLowerCase();
+        if (!trimmedUpdatedFirstName || !trimmedUpdatedLastName || !normalizeUpdatedTrimmedEmail) {
+            return;
+        }
+        try {
+            setIsUpdating(true);
+            setError("");
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                    first_name: trimmedUpdatedFirstName,
+                    last_name: trimmedUpdatedLastName,
+                    email: normalizeUpdatedTrimmedEmail
+                }),
+            });
+            
+            if (!response.ok) {
+                throw new Error("Failed to update customer.");
+            }
+
+            const updatedCustomer = await response.json();
+            setCustomers((prevCustomers) => 
+                prevCustomers.map((customer) => {
+                    if (customer.customer_id === id) {
+                        return updatedCustomer;
+                    }
+                    return customer;
+                }),
+            );
+            setEditId(null);
+            await fetchCustomers();
+        } catch (error) {
+            setError(error.message || "Something went wrong.")
+        } finally {
+            setIsUpdating(false);
+        }
+    }
 
     async function handleCustomerDelete(id) {
         try {
@@ -47,8 +97,7 @@ export default function Customers({ token, customer }){
 
             if (!response.ok) {
                 const errorData = await response.json().catch(() => null);
-                throw new Error(errorData?.message || `Server error: ${response.status}`);
-                // throw new Error("Failed to delete customer.");
+                throw new Error("Failed to delete customer.");
             }
 
             setCustomers((prevCustomers) => prevCustomers.filter((customer) => customer.customer_id !== id));
@@ -61,6 +110,39 @@ export default function Customers({ token, customer }){
     return(
         <section>
             <h2>Customers</h2>
+            {customer?.role === "admin" && editId && (
+                <form onSubmit={(event) => {
+                    event.preventDefault();
+                    handleCustomerUpdate(editId, editFirstName, editLastName, editEmail);
+                }}
+                >
+                    <input
+                        type="text"
+                        placeholder="Please enter the updated first name."
+                        value={editFirstName}
+                        onChange={(event) => setEditFistName(event.target.value)}
+                    />
+                    <input
+                        type="text"
+                        placeholder="Please enter the updated last name."
+                        value={editLastName}
+                        onChange={(event) => setEditLastName(event.target.value)}
+                    />
+                    <input
+                        type="text"
+                        placeholder="Please enter the updated email."
+                        value={editEmail}
+                        onChange={(event) => setEditEmail(event.target.value)}
+                    />
+                    <button type="submit" disabled={isUpdating}>
+                        {isUpdating ? "Updating..." : "Update"}
+                    </button>
+                    <button type="button" onClick={() => setEditId(null)}>
+                        Cancel
+                    </button>
+                </form>
+            )}
+
             <div className="table-container">
                 <table className="center">
                     <thead>
@@ -73,6 +155,7 @@ export default function Customers({ token, customer }){
                             <th>Member Since</th>
                             <th>In Use</th>
                             <th>Actions</th>
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -85,6 +168,20 @@ export default function Customers({ token, customer }){
                                 <td>{customer.customer_role}</td>
                                 <td>{customer.member_since}</td>
                                 <td>{customer.in_use ? "Yes" : "No"} </td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        className="action-btn"
+                                        onClick={() => {
+                                            setEditId(customer.customer_id);
+                                            setEditFistName(customer.first_name);
+                                            setEditLastName(customer.last_name);
+                                            setEditEmail(customer.email);
+                                        }}
+                                    >
+                                        Update
+                                    </button>
+                                </td>
                                 <td>                            
                                     <button
                                         type="button"

@@ -1,6 +1,5 @@
 import { forwardRef, useEffect, useState } from "react";
 const API_URL = "http://localhost:3000/api/general_pets"
-// const API_URL2 = "http://localhost:3000/api/admin/general_pets";
 
 export default function GeneralPets({ token, customer }){
     const [generalPets, setGeneralPets] = useState([]);
