@@ -175,7 +175,7 @@ export default function SpecificPets({ token, customer }){
                     />
                     <input
                         type="text"
-                        placeholder="Please enter the description"
+                        placeholder="Please enter the description."
                         value={description}
                         onChange={(event) => setDescription(event.target.value)}
                     />
@@ -211,7 +211,7 @@ export default function SpecificPets({ token, customer }){
                     />
                     <input
                         type="text"
-                        placeholder="Please enter the updated description"
+                        placeholder="Please enter the updated description."
                         value={editDescription}
                         onChange={(event) => setEditDescription(event.target.value)}
                     />

@@ -9,6 +9,7 @@ export default function Bookmarks({ token, customer }) {
     const [specific_pet_id, setSpecificPetId] = useState("");
     const [editId, setEditId] = useState(null);
     const [editSpecificPetId, setEditSpecificPetId] = useState("");
+    const [editCustomerId, setEditCustomerId] = useState("");
     const [isUpdating, setIsUpdating] = useState(false);
 
     useEffect(() => {
@@ -64,7 +65,7 @@ export default function Bookmarks({ token, customer }) {
         }
     }
 
-    async function handleBookmarkUpdate(id, updatedSpecificPetId) {
+    async function handleBookmarkUpdate(id, updatedSpecificPetId, updatedCustomerId) {
         try {
             setIsUpdating(true);
             setError("");
@@ -75,7 +76,8 @@ export default function Bookmarks({ token, customer }) {
                     Authorization: `Bearer ${token}`,
                 },
                 body: JSON.stringify({
-                    specific_pet_id: parseInt(updatedSpecificPetId)
+                    specific_pet_id: parseInt(updatedSpecificPetId),
+                    customer_id: parseInt(updatedCustomerId)
                 }),
             });
 
@@ -140,15 +142,23 @@ export default function Bookmarks({ token, customer }) {
                 {editId && (
                     <form onSubmit={(event) => {
                         event.preventDefault();
-                        handleBookmarkUpdate(editId, editSpecificPetId);
+                        handleBookmarkUpdate(editId, editSpecificPetId, editCustomerId);
                     }}
                     >
                         <input
                             type="number"
-                            placeholder="Please enter the updated specific pet ID"
+                            placeholder="Please enter the updated specific pet ID."
                             value={editSpecificPetId}
                             onChange={(event) => setEditSpecificPetId(event.target.value)}
                         />
+                        {customer?.role === "admin" && (
+                            <input
+                                type="number"
+                                placeholder="Please enter the updated customer ID,"
+                                value={editCustomerId}
+                                onChange={(event) => setEditCustomerId(event.target.value)}
+                            />
+                        )}
                         <button type="submit" disabled={isUpdating}>
                         {isUpdating ? "Updating..." : "Update"}
                         </button>
@@ -188,6 +198,7 @@ export default function Bookmarks({ token, customer }) {
                                         onClick={() => {
                                             setEditId(bookmark.bookmark_id);
                                             setEditSpecificPetId(bookmark.specific_pet_id);
+                                            setEditCustomerId(bookmark.customer_id);
                                         }}
                                     >
                                         Update
