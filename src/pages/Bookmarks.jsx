@@ -7,6 +7,9 @@ export default function Bookmarks({ token, customer }) {
     const [error, setError] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [specific_pet_id, setSpecificPetId] = useState("");
+    const [editId, setEditId] = useState(null);
+    const [editSpecificPetId, setEditSpecificPetId] = useState("");
+    const [isUpdating, setIsUpdating] = useState(false);
 
     useEffect(() => {
         fetchBookmarks();
@@ -60,6 +63,43 @@ export default function Bookmarks({ token, customer }) {
             setIsSubmitting(false);
         }
     }
+
+    async function handleBookmarkUpdate(id, updatedSpecificPetId) {
+        try {
+            setIsUpdating(true);
+            setError("");
+            const response = await fetch(`${API_URL}/${id}`, {
+                method: "PATCH",
+                headers : {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                    specific_pet_id: parseInt(updatedSpecificPetId)
+                }),
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to update bookmark.");
+            }
+
+            const updatedBookmark = await response.json();
+            setBookmarks((prevBookmarks) => 
+                prevBookmarks.map((bookmark) => {
+                    if (bookmark.bookmark_id === id) {
+                        return updatedBookmark;
+                    }
+                    return bookmark;
+                }),
+            );
+            setEditId(null);
+            await fetchBookmarks();
+        } catch (error) {
+            setError(error.message || "Something went wrong.")
+        } finally {
+            setIsUpdating(false);
+        }
+    }
     
     async function handleBookmarkDelete(id) {
         try {
@@ -97,6 +137,27 @@ export default function Bookmarks({ token, customer }) {
                     </button>
                 </form>
 
+                {editId && (
+                    <form onSubmit={(event) => {
+                        event.preventDefault();
+                        handleBookmarkUpdate(editId, editSpecificPetId);
+                    }}
+                    >
+                        <input
+                            type="number"
+                            placeholder="Please enter the updated specific pet ID"
+                            value={editSpecificPetId}
+                            onChange={(event) => setEditSpecificPetId(event.target.value)}
+                        />
+                        <button type="submit" disabled={isUpdating}>
+                        {isUpdating ? "Updating..." : "Update"}
+                        </button>
+                        <button type="button" onClick={() => setEditId(null)}>
+                            Cancel
+                        </button>
+                    </form>
+                )}
+
             <div className="table-container">
                 <table className="center">
                     <thead>
@@ -109,6 +170,7 @@ export default function Bookmarks({ token, customer }) {
                             <th>
                                 Actions
                             </th>
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -119,6 +181,18 @@ export default function Bookmarks({ token, customer }) {
                                 <td>{bookmark.customer_id}</td>
                                 <td>{bookmark.bookmarked_since}</td>
                                 <td>{bookmark.in_use ? "Yes" : "No"}</td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        className="action-btn"
+                                        onClick={() => {
+                                            setEditId(bookmark.bookmark_id);
+                                            setEditSpecificPetId(bookmark.specific_pet_id);
+                                        }}
+                                    >
+                                        Update
+                                    </button>
+                                </td>
                                 <td>
                                     <button
                                         type="button"
