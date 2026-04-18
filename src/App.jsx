@@ -29,7 +29,7 @@ export default function App(){
         localStorage.removeItem("customer")
       }
     }
-  })
+  }, []); // Was })
 
   function handleLogin(loginData) {
     console.log("From handleLogin: ", loginData.token);
