@@ -102,7 +102,7 @@ form input{
     font-size: 1rem;
 }
 
-.register-login-link {
+.link {
     color: blue;
     cursor: pointer;
     text-decoration: underline;

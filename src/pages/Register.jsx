@@ -95,7 +95,7 @@ export default function Register({ onNavigate, onLogin }) {
                     {isSubmitting ? "Registering..." : "Register"}
                 </button>
             </form>
-            <p>Already have an account? <a onClick={() => onNavigate("login")} className="register-login-link">Login</a>.</p>
+            <p>Already have an account? <a onClick={() => onNavigate("login")} className="link">Login</a>.</p>
         </section>
     );
 }

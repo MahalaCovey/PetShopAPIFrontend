@@ -8,6 +8,8 @@ import Bookmarks from "./pages/Bookmarks";
 import About from "./pages/About";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 
 export default function App(){
   const [currentPage, setCurrentPage] = useState("home");
@@ -84,6 +86,10 @@ export default function App(){
       return <Login onNavigate={setCurrentPage} onLogin={handleLogin} />;
     if (currentPage == "register")
       return <Register onNavigate={setCurrentPage} onLogin={handleLogin} />
+    if (currentPage === "forgotPassword") 
+      return <ForgotPassword onNavigate={setCurrentPage} />
+    if (currentPage ==="resetPassword")
+      return <ResetPassword onNavigate={setCurrentPage}/>
     return <Home customer={customer} isLoggedIn={isLoggedIn}/>;
   }
 

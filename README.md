@@ -1,16 +1,15 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# Pet Shop App
+## Description
+## Features
+## Technologies Used
+## Setup Instructions
+## How to Run the Frontend and Backend
+## Screenshots of the Finished Application
+## Wireframe Images
+![Home page wireframe](/images/wireframeHome.png)
+![General pets page wireframe](/images/wireframeGeneralPets.png)
+![Specific pets page wireframe](/images/wireframeSpecificPets.png)
+![Customers page wireframe](/images/wireframeCustomers.png)
+![Bookmarks page wireframe](/images/wireframeBookmarks.png)
+![About page wireframe](/images/wireframeAbout.png)
+![Login page wireframe](/images/wireframeLogin.png)

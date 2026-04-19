@@ -72,9 +72,9 @@ export default function Login({ onNavigate, onLogin }) {
                 {message && <p>{message}</p>}
                 {error && <p>Error: {error}</p>}
             </form>
-            <p>Don't have an account? <a onClick={() => onNavigate("register")} className="register-login-link">Register</a>.</p>
+            <p>Don't have an account? <a onClick={() => onNavigate("register")} className="link">Register</a>.</p>
+            <p>Forgot your password? <a onClick={() => onNavigate("forgotPassword")} className="link">Send instructions</a>.</p>
+            <p>Need to reset your password? <a onClick={() => onNavigate("resetPassword")} className="link">Reset it</a>.</p>
         </section>
     )
-
-
 }
