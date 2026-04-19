@@ -11,23 +11,26 @@ It allows regular users/customers with the "user" role to read all records excep
 Additionally, one can register regular users/customers in the frontend and register "admins" through the backend with software such as Postman. There is also support implemented for forgetting one's password and resetting it. 
 
 ## Technologies Used
-
+Technologies used include the following:
+- **Visual Studio Code**: Used for building out the frontend and backend of the project
+- **Postman**: Used for checking endpoints and creating "admin" users
+- **Firefox**: Used for interacting with the frontend and checking console.log statements
 
 ## Setup Instructions
 ## How to Run the Frontend and Backend
 ## Screenshots of the Finished Application
 ## Wireframe Images
-Home Page Wireframe
+**Home Page Wireframe**
 ![Home page wireframe](/images/wireframeHome.png)
-General Pets Page Wireframe
+**General Pets Page Wireframe****
 ![General pets page wireframe](/images/wireframeGeneralPets.png)
-Specific Pets Page Wireframe
+**Specific Pets Page Wireframe**
 ![Specific pets page wireframe](/images/wireframeSpecificPets.png)
-Customers Page Wireframe
+**Customers Page Wireframe**
 ![Customers page wireframe](/images/wireframeCustomers.png)
-Bookmarks Page Wireframe
+**Bookmarks Page Wireframe**
 ![Bookmarks page wireframe](/images/wireframeBookmarks.png)
-About Page Wireframe
+**About Page Wireframe**
 ![About page wireframe](/images/wireframeAbout.png)
-Login Page Wireframe
+**Login Page Wireframe**
 ![Login page wireframe](/images/wireframeLogin.png)
