@@ -86,10 +86,10 @@ export default function App(){
       return <Login onNavigate={setCurrentPage} onLogin={handleLogin} />;
     if (currentPage == "register")
       return <Register onNavigate={setCurrentPage} onLogin={handleLogin} />
-    if (currentPage === "forgotPassword") 
-      return <ForgotPassword onNavigate={setCurrentPage} />
-    if (currentPage ==="resetPassword")
-      return <ResetPassword onNavigate={setCurrentPage}/>
+    // if (currentPage === "forgotPassword") 
+    //   return <ForgotPassword onNavigate={setCurrentPage} />
+    // if (currentPage ==="resetPassword")
+    //   return <ResetPassword onNavigate={setCurrentPage}/>
     return <Home customer={customer} isLoggedIn={isLoggedIn}/>;
   }
 
