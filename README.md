@@ -4,11 +4,11 @@
 This project enables a pet shop to keep track of pets and the pets customers "like" through the Bookmarks table. Pets are broken down into two categories: General Pets that has information such as species and price as well as Specific Pets that has information such as name and description. 
 
 ## Features
-This project allows "admin" users/customers to create, read, update, and delete General Pet, Specific Pet, Customer, and Bookmark records in the frontend through a graphical user interface. 
+This project allows "admin" users/customers to create, read, update, and soft delete General Pet, Specific Pet, Customer, and Bookmark records in the frontend through a graphical user interface. 
 
-It allows regular users/customers with the "user" role to read all records except for Customer records, as well as update and delete their user-specific Bookmarks.
+It allows regular users/customers with the "user" role to read all records except for Customer records, as well as update and soft delete their user-specific Bookmarks.
 
-Additionally, one can register regular users/customers in the frontend and register "admins" through the backend with software such as Postman. There is also support implemented for forgetting one's password and resetting it. 
+Additionally, one can register regular users/customers in the frontend and register "admins" through the backend with software such as Postman. It also supports resetting customer passwords.
 
 ## Technologies Used
 Technologies used include the following:
