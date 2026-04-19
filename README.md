@@ -8,7 +8,16 @@ This project allows "admin" users/customers to create, read, update, and soft de
 
 It allows regular users/customers with the "user" role to read all records except for Customer records, as well as update and soft delete their user-specific Bookmarks.
 
-Additionally, one can register regular users/customers in the frontend and register "admins" through the backend with software such as Postman.
+Additionally, one can register regular users/customers in the frontend and register "admins" through the backend with software such as Postman. To register an "admin" customer through the backend, use Postman by going to this route: http://localhost:3000/api/auth/adminRegister, and entering something similar to the below inputs in Body.
+```
+{
+    "firstName": "Mahala",
+    "lastName": "Covey",
+    "email": "mahala.covey@outlook.com",
+    "password": "password",
+    "role": "admin"
+}
+```  
 
 ## Technologies Used
 Technologies used include the following:
