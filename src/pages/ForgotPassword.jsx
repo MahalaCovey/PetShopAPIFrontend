@@ -48,7 +48,6 @@ export default function ForgotPassword({ onNavigate }) {
             <h2>Forgot Password</h2>
             <form onSubmit={handleForgotPasswordSubmit}>
                 <input
-                    id="forgot-email"
                     placeholder="Please enter your email."
                     type="email"
                     value={email}
@@ -61,8 +60,8 @@ export default function ForgotPassword({ onNavigate }) {
                     Cancel
                 </button>
             </form>
-            {message && <p className="success"> {message}</p>}
-            {error && <p className="error"> Error: {error}</p>}
+            {message && <p> {message}</p>}
+            {error && <p> Error: {error}</p>}
         </section>
     );
 }
