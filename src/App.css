@@ -107,3 +107,12 @@ form input{
     cursor: pointer;
     text-decoration: underline;
 }
+
+.info {
+    font-size: 20px;
+    padding: 20px;
+    font-family:Arial, Helvetica, sans-serif;
+    color: white;
+    text-align: left;
+    list-style-type: circle;
+}
