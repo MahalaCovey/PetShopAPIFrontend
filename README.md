@@ -46,24 +46,3 @@ Technologies used include the following:
 ![App Customers page as Admin](images/appCustomersPage.png)
 **Bookmarks page as User**
 ![App Bookmarks page as User](images/appBookmarksPage.png)
-
-## Wireframe Images
-**Home Page Wireframe**
-![Home page wireframe](/images/wireframeHome.png)
-
-**General Pets Page Wireframe****
-![General pets page wireframe](/images/wireframeGeneralPets.png)
-
-**Specific Pets Page Wireframe**
-![Specific pets page wireframe](/images/wireframeSpecificPets.png)
-
-**Customers Page Wireframe**
-![Customers page wireframe](/images/wireframeCustomers.png)
-**Bookmarks Page Wireframe**
-![Bookmarks page wireframe](/images/wireframeBookmarks.png)
-
-**About Page Wireframe**
-![About page wireframe](/images/wireframeAbout.png)
-
-**Login Page Wireframe**
-![Login page wireframe](/images/wireframeLogin.png)
