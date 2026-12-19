@@ -26,8 +26,8 @@ Technologies used include the following:
 - **Firefox**: Used for interacting with the frontend and checking console.log statements
 
 ## Setup Instructions
-1. Clone my backend repository from here: https://github.com/WSU-bjoshi/final-project-backend-sp26-MahalaCovey 
-2. Clone my frontend repository from here: https://github.com/WSU-bjoshi/final-project-backend-sp26-MahalaCovey
+1. Clone my backend repository from here: https://github.com/MahalaCovey/PetShopAPIBackend
+2. Clone my frontend repository from here: https://github.com/MahalaCovey/PetShopAPIFrontend
 3. Open the backend code in Visual Studio and run the "npm install" command in the Terminal to install backend dependencies.
 4. Open the frontend code in Visual Studio and run the "npm install" command in the Terminal to install frontend dependencies.
 5. Open the finalDatabase.sql file in DBeaver or your SQL software of choice from either the backend or frontend repository and run it to populate the database with records.
